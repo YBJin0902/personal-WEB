@@ -7,7 +7,9 @@
   <title>Shu Chun Huang | YBJin</title>
   <link rel="alternate" hreflang="zh-Hant" href="./index.html">
   <link rel="stylesheet" href="./assets/css/site.css?v=drag-1">
+  <link rel="stylesheet" href="./assets/css/home-animation.css">
   <script src="./assets/js/site-menu.js?v=drag-1" defer></script>
+  <script type="module" src="./assets/js/home-animation.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -38,10 +40,15 @@
 
   <main class="container" id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="intro-title">
-      <div class="intro">
-        <p class="eyebrow">Embedded Systems &amp; Firmware</p>
-        <h1 id="intro-title">Shu Chun Huang</h1>
-        <p class="intro-description">I work on embedded systems and firmware. I enjoy bringing circuits, sensors, and software together into systems that work in practice. This site brings together my projects and development notes.</p>
+      <div class="hero-copy">
+        <div class="intro">
+          <p class="eyebrow">Embedded Systems &amp; Firmware</p>
+          <h1 id="intro-title">Shu Chun Huang</h1>
+          <p class="intro-description">I work on embedded systems and firmware. I enjoy bringing circuits, sensors, and software together into systems that work in practice. This site brings together my projects and development notes.</p>
+        </div>
+        <div class="chip-visual" hidden aria-hidden="true">
+          <canvas></canvas>
+        </div>
       </div>
       <figure class="hero-figure">
         <img src="./assets/images/personal.jpg" alt="Portrait of Shu Chun Huang" width="2832" height="3867">

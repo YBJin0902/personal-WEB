@@ -7,7 +7,9 @@
   <title>黃書俊｜YBJin</title>
   <link rel="alternate" hreflang="en" href="./index.en.html">
   <link rel="stylesheet" href="./assets/css/site.css?v=drag-1">
+  <link rel="stylesheet" href="./assets/css/home-animation.css">
   <script src="./assets/js/site-menu.js?v=drag-1" defer></script>
+  <script type="module" src="./assets/js/home-animation.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -38,10 +40,15 @@
 
   <main class="container" id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="intro-title">
-      <div class="intro">
-        <p class="eyebrow">Embedded Systems &amp; Firmware</p>
-        <h1 id="intro-title">黃書俊</h1>
-        <p class="intro-description">我關注嵌入式系統與韌體開發，喜歡從電路、感測器到程式，把各個部分組成可以實際運作的系統。這裡收錄我的專案經歷與開發筆記。</p>
+      <div class="hero-copy">
+        <div class="intro">
+          <p class="eyebrow">Embedded Systems &amp; Firmware</p>
+          <h1 id="intro-title">黃書俊</h1>
+          <p class="intro-description">我關注嵌入式系統與韌體開發，喜歡從電路、感測器到程式，把各個部分組成可以實際運作的系統。這裡收錄我的專案經歷與開發筆記。</p>
+        </div>
+        <div class="chip-visual" hidden aria-hidden="true">
+          <canvas></canvas>
+        </div>
       </div>
       <figure class="hero-figure">
         <img src="./assets/images/personal.jpg" alt="黃書俊的個人照" width="2832" height="3867">

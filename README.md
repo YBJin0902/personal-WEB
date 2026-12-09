@@ -10,12 +10,14 @@
 | `notes/index.html`、`notes/index.en.html` | 中英文筆記索引 |
 | `assets/css/site.css` | 共用樣式 |
 | `assets/js/site-menu.js` | 浮動選單的拖移、位置保存與關閉操作 |
+| `assets/js/home-animation.js` | 首頁的 3D 晶片動畫 |
+| `assets/js/vendor/three-r187.js` | 已打包的 Three.js r187 與同資料夾的 MIT 授權檔 |
 | `assets/images/` | 網站共用圖片 |
 | `.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
 
 ## 在本機預覽
 
-直接用瀏覽器開啟根目錄的 `index.html`。如需用 HTTP 預覽，在倉庫根目錄執行以下指令，再開啟 [http://localhost:8000/](http://localhost:8000/)。
+基本頁面可直接用瀏覽器開啟根目錄的 `index.html`。要預覽首頁的 3D 動畫，請在倉庫根目錄執行以下指令，再用支援 WebGL 2 的瀏覽器開啟 [http://localhost:8000/](http://localhost:8000/)。
 
 ```sh
 python -m http.server 8000
