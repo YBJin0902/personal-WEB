@@ -1,0 +1,150 @@
+.resume-intro p {
+  max-width: 48rem;
+}
+
+.resume-intro .resume-name {
+  font-size: 1rem;
+}
+
+.resume-intro .resume-focus {
+  margin-block: 1rem 0.45rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.resume-section {
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.resume-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.resume-section h3,
+.skills dt {
+  margin-bottom: 0.4rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.resume-overview,
+.resume-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.resume-overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: 2rem;
+}
+
+.resume-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resume-results {
+  column-gap: 2rem;
+}
+
+.education-list,
+.resume-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education-list li + li {
+  margin-top: 1rem;
+}
+
+.resume-date,
+.resume-list time {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.skills > div,
+.project-card {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.skills dd,
+.project-card p,
+.research-entry p {
+  color: var(--muted);
+}
+
+.project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.research-entry {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.35rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.research-entry:first-child {
+  padding-top: 0;
+}
+
+.research-entry + .research-entry {
+  border-top: 1px solid var(--rule);
+}
+
+.research-type {
+  margin-bottom: 0.45rem;
+  font-size: 0.9375rem;
+}
+
+.resume-link {
+  display: inline-block;
+  margin-top: 0.65rem;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.resume-list li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  padding-block: 0.6rem;
+}
+
+.resume-list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.resume-list a {
+  color: var(--accent);
+}
+
+.resume-link:hover,
+.resume-list a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 49rem) {
+  .resume-overview,
+  .resume-results {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  .resume-grid,
+  .research-entry {
+    grid-template-columns: 1fr;
+  }
+}
