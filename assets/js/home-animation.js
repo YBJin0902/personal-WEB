@@ -1,5 +1,7 @@
 const introDuration = 4600;
 const burstDuration = 1550;
+const minimumFrameInterval = 15;
+const scrollIdleDelay = 120;
 const turn = Math.PI * 2;
 const stage = document.querySelector(".chip-visual");
 
@@ -176,6 +178,9 @@ function mountScene(THREE, canvas, context) {
   let lastFrame = null;
   let frame = 0;
   let visible = false;
+  let scrollTimer = 0;
+  let resizePending = true;
+  let redrawPending = true;
 
   function draw() {
     const progress = elapsed / introDuration;
@@ -219,8 +224,8 @@ function mountScene(THREE, canvas, context) {
     if (!clientWidth || !clientHeight) {
       return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-    renderer.setSize(clientWidth, clientHeight, false);
+    const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);
+    renderer.setDrawingBufferSize(clientWidth, clientHeight, pixelRatio);
     const aspect = clientWidth / clientHeight;
     const halfHeight = Math.max(2.38, 3.58 / aspect);
     const halfWidth = halfHeight * aspect;
@@ -229,13 +234,22 @@ function mountScene(THREE, canvas, context) {
     camera.top = halfHeight;
     camera.bottom = -halfHeight;
     camera.updateProjectionMatrix();
-    draw();
   }
 
   function animate(now) {
     frame = 0;
+    const delta = lastFrame === null ? minimumFrameInterval : now - lastFrame;
+    if (delta < minimumFrameInterval) {
+      scheduleFrame();
+      return;
+    }
+
+    if (resizePending) {
+      resize();
+      resizePending = false;
+    }
+
     if (lastFrame !== null) {
-      const delta = now - lastFrame;
       if (elapsed < introDuration || burst < burstDuration) {
         sweepAngle += Math.min(delta, 32) * (burst < burstDuration ? 0.002 : 0.00072);
       }
@@ -243,20 +257,25 @@ function mountScene(THREE, canvas, context) {
       burst = Math.min(burstDuration, burst + delta);
     }
     lastFrame = now;
-    tilt.x += (target.x - tilt.x) * 0.18;
-    tilt.y += (target.y - tilt.y) * 0.18;
+    const damping = 1 - Math.exp(-Math.min(delta, 50) / 88);
+    tilt.x += (target.x - tilt.x) * damping;
+    tilt.y += (target.y - tilt.y) * damping;
     draw();
+    redrawPending = false;
 
-    const stillTilting = Math.abs(target.x - tilt.x) + Math.abs(target.y - tilt.y) > 0.001;
-    if (elapsed < introDuration || burst < burstDuration || stillTilting) {
-      scheduleFrame();
-    } else {
+    scheduleFrame();
+    if (!frame) {
       lastFrame = null;
     }
   }
 
   function scheduleFrame() {
-    if (visible && !reduceMotion.matches && !frame) {
+    if (!visible || scrollTimer || frame) {
+      return;
+    }
+
+    const stillTilting = Math.abs(target.x - tilt.x) + Math.abs(target.y - tilt.y) > 0.001;
+    if (resizePending || redrawPending || elapsed < introDuration || burst < burstDuration || stillTilting) {
       frame = requestAnimationFrame(animate);
     }
   }
@@ -267,6 +286,15 @@ function mountScene(THREE, canvas, context) {
     lastFrame = null;
   }
 
+  function pauseForScroll() {
+    stopFrames();
+    clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      scrollTimer = 0;
+      scheduleFrame();
+    }, scrollIdleDelay);
+  }
+
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) {
@@ -275,7 +303,10 @@ function mountScene(THREE, canvas, context) {
       stopFrames();
     }
   });
-  const layout = new ResizeObserver(resize);
+  const layout = new ResizeObserver(() => {
+    resizePending = true;
+    scheduleFrame();
+  });
 
   function energize() {
     if (!reduceMotion.matches && elapsed >= introDuration) {
@@ -295,11 +326,14 @@ function mountScene(THREE, canvas, context) {
       return;
     }
     const bounds = canvas.getBoundingClientRect();
-    target.x = (2 * (event.clientX - bounds.left) / bounds.width - 1) * 0.48;
-    target.y = (2 * (event.clientY - bounds.top) / bounds.height - 1) * 0.24;
+    target.x = (2 * (event.clientX - bounds.left) / bounds.width - 1) * 0.54;
+    target.y = (2 * (event.clientY - bounds.top) / bounds.height - 1) * 0.28;
     scheduleFrame();
   });
   canvas.addEventListener("pointerleave", () => {
+    if (target.x === 0 && target.y === 0) {
+      return;
+    }
     target.x = 0;
     target.y = 0;
     scheduleFrame();
@@ -311,18 +345,22 @@ function mountScene(THREE, canvas, context) {
       burst = burstDuration;
       target.x = tilt.x = 0;
       target.y = tilt.y = 0;
-      draw();
+      redrawPending = true;
+      scheduleFrame();
     }
   });
   canvas.addEventListener("webglcontextlost", () => {
     stopFrames();
+    visible = false;
+    clearTimeout(scrollTimer);
+    window.removeEventListener("scroll", pauseForScroll);
     visibility.disconnect();
     layout.disconnect();
     stage.hidden = true;
   });
 
   stage.hidden = false;
-  resize();
+  window.addEventListener("scroll", pauseForScroll, { passive: true });
   layout.observe(stage);
   visibility.observe(stage);
 }

@@ -361,13 +361,22 @@ html[lang="en"] .intro h1 {
 @media (prefers-reduced-motion: no-preference) {
   .intro,
   .page-intro,
-  .hero-figure,
-  .motion-reveal {
-    animation: content-enter 480ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  .hero-figure {
+    --entry-distance: 1.125rem;
+    animation: content-enter 540ms cubic-bezier(0.22, 0.65, 0.3, 1) backwards;
   }
 
   .hero-figure {
-    animation-delay: 90ms;
+    animation-delay: 65ms;
+  }
+
+  .motion-reveal {
+    --entry-distance: 1.5rem;
+    animation: content-enter 620ms cubic-bezier(0.22, 0.65, 0.3, 1);
+  }
+
+  h2.motion-reveal {
+    --entry-distance: 1.75rem;
   }
 
   .floating-trigger {
@@ -389,7 +398,7 @@ html[lang="en"] .intro h1 {
 
   .floating-menu[open] .floating-panel {
     transform-origin: center bottom;
-    animation: menu-enter 190ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+    animation: menu-enter 190ms cubic-bezier(0.2, 0.8, 0.25, 1);
   }
 
   .floating-menu[data-opens-down] .floating-panel {
@@ -422,8 +431,8 @@ html[lang="en"] .intro h1 {
 
 @keyframes content-enter {
   from {
-    opacity: 0.42;
-    translate: 0 0.75rem;
+    opacity: 0.72;
+    translate: 0 var(--entry-distance);
   }
 }
 
