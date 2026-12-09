@@ -8,7 +8,7 @@
 | `resume/index.html`、`resume/index.en.html` | 中英文簡歷與專案 |
 | `notes/index.html`、`notes/index.en.html` | 中英文筆記索引 |
 | `assets/css/site.css` | 共用樣式 |
-| `assets/js/site-menu.js` | 共用浮動選單的關閉操作 |
+| `assets/js/site-menu.js` | 浮動選單的拖移、位置保存與關閉操作 |
 | `assets/images/` | 網站共用圖片 |
 | `.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
 
@@ -23,7 +23,7 @@ python -m http.server 8000
 ## 新增頁面
 
 1. 在根目錄新增資料夾，例如 `projects/`，並在其中建立中文版 `index.html` 與英文版 `index.en.html`。可從簡歷的中英文頁面複製頁首、浮動選單和頁尾。
-2. 從子頁載入 `../assets/css/site.css` 與 `../assets/js/site-menu.js`。只在該頁使用的圖片可放進該頁自己的資料夾。
+2. 從子頁載入與其他頁面相同版本的 `../assets/css/site.css` 與 `../assets/js/site-menu.js`。修改這兩個共用檔案後，請同步更新各頁資源連結中的 `v`，讓瀏覽器下載新版。
 3. 在各頁的浮動選單加入對應語言的連結，例如從英文首頁連到 `./projects/index.en.html`。將 `aria-current="page"` 留給目前頁面的連結，並在兩個版本的語言選項和 `rel="alternate"` 各自連回同一頁的另一種語言。
 
 新增筆記時，在 `notes/index.html` 的筆記列表加入一筆。站內文章可各自放在 `notes/` 底下的獨立資料夾，例如 `notes/freertos/index.html`。

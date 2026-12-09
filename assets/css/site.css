@@ -122,6 +122,7 @@ h3 {
 .floating-menu {
   --trigger-size: 3.5rem;
   --menu-offset: clamp(0.875rem, 3.5vw, 1.75rem);
+  --panel-gap: 0.75rem;
   position: fixed;
   z-index: 2;
   inset-inline-end: max(var(--menu-offset), env(safe-area-inset-right, 0px));
@@ -137,8 +138,10 @@ h3 {
   background: var(--accent);
   box-shadow: 0 4px 16px rgb(24 46 39 / 22%);
   color: #fff;
-  cursor: pointer;
+  cursor: grab;
   list-style: none;
+  touch-action: none;
+  user-select: none;
 }
 
 .floating-trigger::-webkit-details-marker {
@@ -147,6 +150,10 @@ h3 {
 
 .floating-trigger:hover {
   background: var(--accent-hover);
+}
+
+.floating-trigger:active {
+  cursor: grabbing;
 }
 
 .menu-icon {
@@ -189,7 +196,7 @@ h3 {
 .floating-panel {
   position: absolute;
   inset-inline-end: 0;
-  inset-block-end: calc(100% + 0.75rem);
+  inset-block-end: calc(100% + var(--panel-gap));
   width: min(15rem, calc(100vw - 2 * var(--menu-offset)));
   max-height: calc(100vh - var(--trigger-size) - var(--menu-offset) - 1.5rem);
   max-height: calc(100dvh - var(--trigger-size) - max(var(--menu-offset), env(safe-area-inset-bottom, 0px)) - 1.5rem);
@@ -199,6 +206,11 @@ h3 {
   border-radius: 0.8rem;
   background: var(--surface);
   box-shadow: 0 10px 32px rgb(24 46 39 / 18%);
+}
+
+.floating-menu[data-opens-down] .floating-panel {
+  inset-block-start: calc(100% + var(--panel-gap));
+  inset-block-end: auto;
 }
 
 .floating-panel a {
