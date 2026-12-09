@@ -7,7 +7,7 @@
   <title>Portfolio | Shu Chun Huang</title>
   <link rel="alternate" hreflang="zh-Hant" href="./index.html">
   <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
-  <link rel="stylesheet" href="./portfolio.css?v=student-1">
+  <link rel="stylesheet" href="./portfolio.css?v=industry-1">
   <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
   <main class="container detail-page" id="main" tabindex="-1">
     <header class="page-intro">
       <h1>Portfolio</h1>
-      <p>Hands-on projects in embedded firmware, Linux, and the Internet of Things.</p>
+      <p>Hands-on projects and industry collaborations in embedded firmware, Linux, and the Internet of Things.</p>
     </header>
 
     <section class="portfolio-section" aria-labelledby="github-projects">
@@ -55,6 +55,87 @@
           <h3>Embedded Linux Development on STM32MP157F-DK2</h3>
           <p>Uses Docker and Yocto for the development environment, with Wi-Fi network services, DRM display output, and an interactive application.</p>
           <a class="project-link" href="https://github.com/YBJin0902/STM32MP157_Dev">STM32MP157F development notes</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="industry-projects">
+      <h2 id="industry-projects">Industry Collaboration Projects</h2>
+      <div class="project-grid">
+        <article class="project-card industry-project">
+          <h3>FPGA-Based Mini LED Local Dimming with Multimodal AI</h3>
+          <div class="industry-meta">
+            <span><time datetime="2026-06">Jun 2026</time> to <time datetime="2027-05">May 2027</time></span>
+            <span class="industry-status">In progress</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Summary</dt>
+              <dd>The project aims to adapt Mini LED backlight zones to ambient light, color temperature, and viewing distance.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>On a Zynq UltraScale+ MPSoC, Linux on the processing system interprets sensor data and the FPGA logic handles display and backlight control.</dd>
+            </div>
+            <div>
+              <dt>Implementation</dt>
+              <dd>The work covers an LVDS interface, PWM backlight control, and CNN acceleration, with testing on physical panels planned.</dd>
+            </div>
+            <div>
+              <dt>Collaboration</dt>
+              <dd>This is an NSTC-funded collaboration between National Formosa University and Asphetek Solution Inc.</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="project-card industry-project">
+          <h3>Embedded Edge Machine Learning for Mini LED Local Dimming</h3>
+          <div class="industry-meta">
+            <span><time datetime="2025-06">Jun 2025</time> to <time datetime="2026-05">May 2026</time></span>
+            <span class="industry-status">Prototype validated</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Summary</dt>
+              <dd>The prototype combines panel control, optical measurement, and inference on one embedded platform.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>An RK3588 running Debian controls the panel, reads measurements from a CA-310, and runs inference on its NPU.</dd>
+            </div>
+            <div>
+              <dt>Implementation</dt>
+              <dd>The work integrated DRM/KMS, PWM backlight control, and USB optical measurements, then deployed a classifier with RKNN.</dd>
+            </div>
+            <div>
+              <dt>Collaboration</dt>
+              <dd>National Formosa University carried out this NSTC-funded industry collaboration on panel inspection and validation.</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="project-card industry-project">
+          <h3>Automotive Digital Instrument Cluster</h3>
+          <div class="industry-meta">
+            <span><time datetime="2025-03">Mar 2025</time> to <time datetime="2025-12">Dec 2025</time></span>
+            <span class="industry-status">Prototype demonstrated</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Summary</dt>
+              <dd>The prototype turns vehicle signals into status indicators and warnings on a digital instrument cluster.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>The STA1295 receives CAN and CAN FD signals through SocketCAN, and OpenGL ES renders the instrument display.</dd>
+            </div>
+            <div>
+              <dt>Implementation</dt>
+              <dd>The work used Yocto to build embedded Linux and tested communication and display output with CAN analyzers and simulated signals.</dd>
+            </div>
+            <div>
+              <dt>Collaboration</dt>
+              <dd>National Formosa University collaborated with an automotive electronics partner. The progress report documents a prototype demonstration.</dd>
+            </div>
+          </dl>
         </article>
       </div>
     </section>

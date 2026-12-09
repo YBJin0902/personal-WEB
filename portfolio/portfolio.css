@@ -28,7 +28,8 @@
   font-size: 1.125rem;
 }
 
-.project-card p {
+.project-card p,
+.industry-project dd {
   color: var(--muted);
 }
 
@@ -43,6 +44,34 @@
 .project-link:hover {
   color: var(--accent-hover);
   text-decoration-thickness: 2px;
+}
+
+.industry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.industry-status {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.industry-project dl {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.industry-project dl > div + div {
+  margin-top: 0.65rem;
+}
+
+.industry-project dt {
+  margin-bottom: 0.12rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .student-projects {

@@ -7,7 +7,7 @@
   <title>作品集｜黃書俊</title>
   <link rel="alternate" hreflang="en" href="./index.en.html">
   <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
-  <link rel="stylesheet" href="./portfolio.css?v=student-1">
+  <link rel="stylesheet" href="./portfolio.css?v=industry-1">
   <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
   <main class="container detail-page" id="main" tabindex="-1">
     <header class="page-intro">
       <h1>作品集</h1>
-      <p>嵌入式韌體、Linux 與物聯網的實作作品。</p>
+      <p>嵌入式韌體、Linux 與物聯網的實作與產學合作。</p>
     </header>
 
     <section class="portfolio-section" aria-labelledby="github-projects">
@@ -55,6 +55,87 @@
           <h3>STM32MP157F-DK2 嵌入式 Linux 開發</h3>
           <p>以 Docker 與 Yocto 建立開發環境，實作 Wi-Fi 網路服務、DRM 圖形顯示及互動式應用程式。</p>
           <a class="project-link" href="https://github.com/YBJin0902/STM32MP157_Dev">STM32MP157F 開發紀錄</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="industry-projects">
+      <h2 id="industry-projects">產學合作專案</h2>
+      <div class="project-grid">
+        <article class="project-card industry-project">
+          <h3>FPGA 多模態 AI Mini LED 背光區域調光</h3>
+          <div class="industry-meta">
+            <span><time datetime="2026-06">2026.06</time> 至 <time datetime="2027-05">2027.05</time></span>
+            <span class="industry-status">執行中</span>
+          </div>
+          <dl>
+            <div>
+              <dt>摘要</dt>
+              <dd>規劃依環境光、色溫與觀看距離，動態調整 Mini LED 各區的背光。</dd>
+            </div>
+            <div>
+              <dt>架構</dt>
+              <dd>在 Zynq UltraScale+ MPSoC 上，由 Linux（PS）判斷情境，FPGA（PL）執行顯示與背光控制。</dd>
+            </div>
+            <div>
+              <dt>內容</dt>
+              <dd>開發 LVDS 顯示介面、PWM 背光控制與 CNN 加速，規劃實際面板驗證。</dd>
+            </div>
+            <div>
+              <dt>產學合作情況</dt>
+              <dd>國立虎尾科技大學與榮諭科技合作，由國科會補助。</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="project-card industry-project">
+          <h3>Mini LED 區域調光設計之嵌入式邊緣機器學習系統</h3>
+          <div class="industry-meta">
+            <span><time datetime="2025-06">2025.06</time> 至 <time datetime="2026-05">2026.05</time></span>
+            <span class="industry-status">完成原型驗證</span>
+          </div>
+          <dl>
+            <div>
+              <dt>摘要</dt>
+              <dd>把面板顯示控制、光學量測與模型推論整合到同一套嵌入式檢測流程。</dd>
+            </div>
+            <div>
+              <dt>架構</dt>
+              <dd>以 RK3588 與 Debian 控制面板，擷取 CA-310 量測資料，再交由 NPU 推論。</dd>
+            </div>
+            <div>
+              <dt>內容</dt>
+              <dd>整合 DRM/KMS、PWM 背光控制與 USB 光學量測，並以 RKNN 部署分類模型。</dd>
+            </div>
+            <div>
+              <dt>產學合作情況</dt>
+              <dd>國立虎尾科技大學執行的國科會產學合作計畫，聚焦面板光學檢測與驗證。</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="project-card industry-project">
+          <h3>車用數位儀錶整合設計計畫</h3>
+          <div class="industry-meta">
+            <span><time datetime="2025-03">2025.03</time> 至 <time datetime="2025-12">2025.12</time></span>
+            <span class="industry-status">原型展示</span>
+          </div>
+          <dl>
+            <div>
+              <dt>摘要</dt>
+              <dd>將車載訊號轉為數位儀錶上的狀態與警示資訊。</dd>
+            </div>
+            <div>
+              <dt>架構</dt>
+              <dd>CAN／CAN FD 訊號經 SocketCAN 進入 STA1295，由 OpenGL ES 更新儀錶畫面。</dd>
+            </div>
+            <div>
+              <dt>內容</dt>
+              <dd>以 Yocto 建置嵌入式 Linux，使用 CAN 分析儀與模擬訊號測試通訊和顯示。</dd>
+            </div>
+            <div>
+              <dt>產學合作情況</dt>
+              <dd>國立虎尾科技大學與車用電子業者合作，階段簡報記錄了原型展示。</dd>
+            </div>
+          </dl>
         </article>
       </div>
     </section>
