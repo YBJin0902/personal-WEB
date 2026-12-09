@@ -23,7 +23,7 @@ python -m http.server 8000
 
 1. 在根目錄新增資料夾，例如 `projects/`，並在其中建立 `index.html`。可從 `resume/index.html` 複製頁首、導覽和頁尾，再改成新頁面的內容。
 2. 從子頁使用 `../assets/css/site.css` 載入共用樣式。只在該頁使用的圖片可放進該頁自己的資料夾。
-3. 從首頁加入 `./projects/index.html` 的連結。若要加入全站導覽，更新各頁的導覽，並把 `aria-current="page"` 留給該頁自己的連結。
+3. 在各頁的頁首導覽加入新頁面連結。首頁使用 `./projects/index.html`，其他子頁使用 `../projects/index.html`。把 `aria-current="page"` 留給該頁自己的連結。
 
 新增筆記時，在 `notes/index.html` 的筆記列表加入一筆。站內文章可各自放在 `notes/` 底下的獨立資料夾，例如 `notes/freertos/index.html`。
 
