@@ -7,7 +7,7 @@
   <title>Portfolio | Shu Chun Huang</title>
   <link rel="alternate" hreflang="zh-Hant" href="./index.html">
   <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
-  <link rel="stylesheet" href="./portfolio.css?v=industry-1">
+  <link rel="stylesheet" href="./portfolio.css?v=industry-2">
   <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
 </head>
 <body>
@@ -71,11 +71,17 @@
           <dl>
             <div>
               <dt>Project Summary</dt>
-              <dd>The project aims to adapt Mini LED backlight zones to ambient light, color temperature, and viewing distance.</dd>
+              <dd>The project aims to adapt Mini LED backlight zones to image content, ambient light, color temperature, and viewing distance. Linux determines the viewing conditions and passes dimming parameters to the FPGA, which adjusts each zone in sync with the image. Tests on a physical panel will evaluate brightness and color temperature.</dd>
             </div>
             <div>
               <dt>Technologies</dt>
-              <dd>Zynq UltraScale+ MPSoC, embedded Linux, LVDS, PWM backlight control, CNN hardware acceleration</dd>
+              <dd>
+                <ul>
+                  <li>ZCU104 (Zynq UltraScale+ MPSoC) with PetaLinux and AXI for passing control parameters between the processor and FPGA logic.</li>
+                  <li>Ambient light, color temperature, and time-of-flight distance sensing for classifying viewing conditions.</li>
+                  <li>Planned quantized CNN acceleration, LVDS SerDes for video output, and PWM for per-zone brightness control.</li>
+                </ul>
+              </dd>
             </div>
           </dl>
         </article>
@@ -88,11 +94,17 @@
           <dl>
             <div>
               <dt>Project Summary</dt>
-              <dd>The validated panel inspection prototype combines display control, CA-310 optical measurements, and on-device inference.</dd>
+              <dd>The panel inspection prototype combines test pattern output, backlight adjustment, CA-310 optical measurements, and color classification on one embedded device. In project tests, ResNet 5L reduced average NPU execution time by about 71.5% and memory traffic by about 72.9% compared with ResNet 20L.</dd>
             </div>
             <div>
               <dt>Technologies</dt>
-              <dd>RK3588, Debian, DRM/KMS, PWM, USB optical measurement, RKNN/NPU inference</dd>
+              <dd>
+                <ul>
+                  <li>DRM/KMS on RK3588 and Debian for eDP, DP, or LVDS test pattern output and PWM backlight adjustment.</li>
+                  <li>USB communication with the CA-310 to acquire luminance and chromaticity measurements.</li>
+                  <li>RKNN deployment to the NPU to compare classification and execution across ResNet depths.</li>
+                </ul>
+              </dd>
             </div>
           </dl>
         </article>
@@ -105,11 +117,17 @@
           <dl>
             <div>
               <dt>Project Summary</dt>
-              <dd>Demonstrated a digital instrument cluster that turns simulated vehicle signals into status indicators and warnings.</dd>
+              <dd>The STA1295 prototype integrates vehicle communication and instrument cluster graphics. It decodes CAN and CAN FD frames into vehicle status, indicator lights, and warnings. Bench testing used CAN analyzers and simulated signals to verify frame exchange and display updates.</dd>
             </div>
             <div>
               <dt>Technologies</dt>
-              <dd>STA1295, Yocto, embedded Linux, SocketCAN, CAN and CAN FD, OpenGL ES</dd>
+              <dd>
+                <ul>
+                  <li>Yocto-built embedded Linux on the STA1295, with systemd initializing the CAN interfaces.</li>
+                  <li>SocketCAN for CAN and CAN FD communication, and Unix domain sockets for inter-process messaging.</li>
+                  <li>Wayland/Weston, EGL, and OpenGL ES 2.0 for rendering instrument values, icons, and warnings.</li>
+                </ul>
+              </dd>
             </div>
           </dl>
         </article>

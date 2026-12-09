@@ -74,6 +74,15 @@
   font-weight: 700;
 }
 
+.industry-project dd ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.industry-project dd li + li {
+  margin-top: 0.35rem;
+}
+
 .student-projects {
   grid-template-columns: 1fr;
 }
