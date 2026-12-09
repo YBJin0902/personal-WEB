@@ -7,7 +7,7 @@
   <title>作品集｜黃書俊</title>
   <link rel="alternate" hreflang="en" href="./index.en.html">
   <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
-  <link rel="stylesheet" href="./portfolio.css">
+  <link rel="stylesheet" href="./portfolio.css?v=student-1">
   <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
 </head>
 <body>
@@ -61,18 +61,36 @@
 
     <section class="portfolio-section" aria-labelledby="student-projects">
       <h2 id="student-projects">專題作品</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>多重感測器 IoT 蜂箱</h3>
-          <p>監測箱內溫濕度、蜂蜜重量與蜜蜂進出次數，透過 LoRa 匯集資料，再由 NB-IoT 上傳至雲端。</p>
+      <div class="project-grid student-projects">
+        <article class="project-card student-project">
+          <div>
+            <h3>具備多重感測器之 IoT 蜂箱</h3>
+            <p>以 HT32F52352 監測箱內溫濕度、蜂蜜重量變化與蜜蜂進出次數，並用伺服馬達控制通風閘門。多個蜂箱透過 LoRa 把資料送到接收站，再經 NB-IoT 上傳至雲端。蜂農可從網頁查看蜂箱狀態及接收站的 GPS 位置。</p>
+          </div>
+          <div class="project-contribution">
+            <h4>個人負責部分</h4>
+            <p>負責硬體與韌體開發。</p>
+          </div>
         </article>
-        <article class="project-card">
-          <h3>智慧物料盤點之物聯網系統</h3>
-          <p>整合電子紙、RFID 與 Wi-Fi，將貨櫃、貨架及門禁資料納入盤點系統。</p>
+        <article class="project-card student-project">
+          <div>
+            <h3>智慧物料盤點之物聯網系統</h3>
+            <p>以電子紙顯示物料資訊，結合 RFID、QR Code 與 Wi-Fi，串接耗材與貴重器材櫃、貨架指示及門禁。揀貨時，系統依工單規劃路徑，在網頁顯示路線並點亮指定貨架。</p>
+          </div>
+          <div class="project-contribution">
+            <h4>個人負責部分</h4>
+            <p>負責硬體與韌體開發。</p>
+          </div>
         </article>
-        <article class="project-card">
-          <h3>慢速載具夜間雷射投影道路辨識與防護</h3>
-          <p>透過相機辨識路面雷射投影的變形，由 HT32F52352 在路面異常時發出騎乘警示。</p>
+        <article class="project-card student-project">
+          <div>
+            <h3>動力慢速載具之夜間雷射投影道路辨識與防護系統</h3>
+            <p>由相機擷取路面的網格投影，透過 Raspberry Pi 與 Intel NCS2 辨識網格變形。辨識結果經 UART 傳至 HT32F52352，遇到路面異常時由蜂鳴器提醒騎乘者。原型在平坦柏油路、人孔蓋與排水渠等情境進行測試。</p>
+          </div>
+          <div class="project-contribution">
+            <h4>個人負責部分</h4>
+            <p>負責硬體與韌體開發。</p>
+          </div>
         </article>
       </div>
     </section>

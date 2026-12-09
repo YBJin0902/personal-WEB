@@ -7,7 +7,7 @@
   <title>Portfolio | Shu Chun Huang</title>
   <link rel="alternate" hreflang="zh-Hant" href="./index.html">
   <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
-  <link rel="stylesheet" href="./portfolio.css">
+  <link rel="stylesheet" href="./portfolio.css?v=student-1">
   <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
 </head>
 <body>
@@ -61,18 +61,36 @@
 
     <section class="portfolio-section" aria-labelledby="student-projects">
       <h2 id="student-projects">Student Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Multi-Sensor IoT Beehive</h3>
-          <p>Tracks hive temperature, humidity, honey weight, and bee traffic. Aggregates readings over LoRa and uploads them to the cloud over NB-IoT.</p>
+      <div class="project-grid student-projects">
+        <article class="project-card student-project">
+          <div>
+            <h3>Multi-Sensor IoT Beehive</h3>
+            <p>An HT32F52352 tracks hive temperature, humidity, changes in honey weight, and bee traffic. A servo operates the ventilation gate. The hives send readings over LoRa to a receiver, which uploads them over NB-IoT so beekeepers can check hive conditions and the receiver’s GPS location on the web.</p>
+          </div>
+          <div class="project-contribution">
+            <h4>My Contributions</h4>
+            <p>I worked on hardware and firmware development.</p>
+          </div>
         </article>
-        <article class="project-card">
-          <h3>Smart IoT Inventory System</h3>
-          <p>Integrates electronic paper, RFID, and Wi-Fi to bring storage container, shelf, and access control data into an inventory system.</p>
+        <article class="project-card student-project">
+          <div>
+            <h3>Smart IoT Inventory System</h3>
+            <p>The system combines e-paper displays, RFID, QR codes, and Wi-Fi to connect storage cabinets, shelf indicators, and access control. It plans a picking route from each work order, shows the route on a web page, and lights up the shelves to visit.</p>
+          </div>
+          <div class="project-contribution">
+            <h4>My Contributions</h4>
+            <p>I worked on hardware and firmware development.</p>
+          </div>
         </article>
-        <article class="project-card">
-          <h3>Nighttime Road Detection and Rider Protection for Low-Speed Vehicles</h3>
-          <p>Uses a camera to detect distortions in a laser pattern projected onto the road. An HT32F52352 alerts the rider when it detects an uneven surface.</p>
+        <article class="project-card student-project">
+          <div>
+            <h3>Laser-Based Nighttime Road Detection and Rider Protection for Low-Speed Vehicles</h3>
+            <p>A camera captures a laser grid projected onto the road. A Raspberry Pi with an Intel NCS2 detects distortions and sends the result over UART to an HT32F52352, which sounds a buzzer when it detects a road irregularity. The prototype was tested on flat asphalt, manhole covers, and drainage channels.</p>
+          </div>
+          <div class="project-contribution">
+            <h4>My Contributions</h4>
+            <p>I worked on hardware and firmware development.</p>
+          </div>
         </article>
       </div>
     </section>
