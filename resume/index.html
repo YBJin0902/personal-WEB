@@ -8,7 +8,7 @@
   <link rel="alternate" hreflang="en" href="./index.en.html">
   <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
   <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
-  <link rel="stylesheet" href="./resume.css">
+  <link rel="stylesheet" href="./resume.css?v=skills-1">
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -45,44 +45,127 @@
       <p>目前就讀國立虎尾科技大學資訊工程系碩士班，研究方向為嵌入式系統、FPGA 硬體設計與邊緣 AI。開發從 MCU 周邊驅動與 RTOS 整合延伸到嵌入式 Linux、顯示控制與量化模型部署，也會將開發過程整理成技術筆記。</p>
     </header>
 
-    <div class="resume-overview">
-      <section class="resume-section" aria-labelledby="education-title">
-        <h2 id="education-title">學歷</h2>
-        <h3>國立虎尾科技大學</h3>
-        <ul class="education-list">
-          <li>
-            <p>資訊工程系碩士班，在學</p>
-            <span class="resume-date"><time datetime="2025-09">2025.09</time> 至今</span>
-          </li>
-          <li>
-            <p>資訊工程系四技，畢業</p>
-            <span class="resume-date"><time datetime="2020-09">2020.09</time> 至 <time datetime="2025-09">2025.09</time></span>
-          </li>
-        </ul>
-      </section>
+    <section class="resume-section" aria-labelledby="education-title">
+      <h2 id="education-title">學歷</h2>
+      <h3>國立虎尾科技大學</h3>
+      <ul class="education-list">
+        <li>
+          <p>資訊工程系碩士班，在學</p>
+          <span class="resume-date"><time datetime="2025-09">2025.09</time> 至今</span>
+        </li>
+        <li>
+          <p>資訊工程系四技，畢業</p>
+          <span class="resume-date"><time datetime="2020-09">2020.09</time> 至 <time datetime="2025-09">2025.09</time></span>
+        </li>
+      </ul>
+    </section>
 
-      <section class="resume-section" aria-labelledby="skills-title">
-        <h2 id="skills-title">技術能力</h2>
-        <dl class="resume-grid skills">
-          <div>
-            <dt>MCU 韌體</dt>
-            <dd>C／C++、Arm Cortex-M、STM32／HT32、啟動流程與 Linker Script、周邊驅動、FreeRTOS。</dd>
-          </div>
-          <div>
-            <dt>嵌入式 Linux</dt>
-            <dd>Yocto、PetaLinux、Debian、Kernel、Device Tree、systemd 與使用者空間應用程式。</dd>
-          </div>
-          <div>
-            <dt>FPGA 與硬體設計</dt>
-            <dd>Verilog RTL、Vivado、自訂 IP、AXI／DMA，以及 Altium Designer 原理圖與 PCB 設計。</dd>
-          </div>
-          <div>
-            <dt>邊緣 AI</dt>
-            <dd>Python、TensorFlow、CNN／ResNet、INT8 量化、TinyML、RKNN NPU 與 Vitis AI DPU 部署。</dd>
-          </div>
-        </dl>
-      </section>
-    </div>
+    <section class="resume-section" aria-labelledby="skills-title">
+      <h2 id="skills-title">技能</h2>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <h3>硬體</h3>
+          <dl>
+            <div>
+              <dt>硬體描述語言</dt>
+              <dd>Verilog HDL</dd>
+            </div>
+            <div>
+              <dt>數位硬體設計</dt>
+              <dd>
+                <ul>
+                  <li>RTL 架構與 FSM 設計</li>
+                  <li>客製 IP 開發</li>
+                  <li>AXI 互連與 DMA</li>
+                  <li>電路圖繪製與 PCB 佈局</li>
+                  <li>硬體啟動與訊號除錯</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>顯示介面</dt>
+              <dd>LVDS、DP、eDP</dd>
+            </div>
+            <div>
+              <dt>開發工具</dt>
+              <dd>Vivado、Altium Designer</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="skill-card">
+          <h3>韌體</h3>
+          <dl>
+            <div>
+              <dt>程式語言</dt>
+              <dd>C、C++</dd>
+            </div>
+            <div>
+              <dt>底層韌體</dt>
+              <dd>
+                <ul>
+                  <li>ARM Cortex-M 架構（STM32、HT32）</li>
+                  <li>裸機程式開發（Bare-Metal）</li>
+                  <li>啟動程式與連結器腳本</li>
+                  <li>中斷與記憶體管理</li>
+                  <li>周邊驅動程式</li>
+                  <li>FreeRTOS 與任務同步</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>通訊與介面</dt>
+              <dd>I2C、SPI、UART、USB、CAN Bus、CAN FD、LoRa</dd>
+            </div>
+            <div>
+              <dt>開發工具</dt>
+              <dd>Vitis、Keil</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="skill-card">
+          <h3>軟體</h3>
+          <dl>
+            <div>
+              <dt>程式語言與腳本</dt>
+              <dd>Python、Shell Script</dd>
+            </div>
+            <div>
+              <dt>BSP 與系統軟體</dt>
+              <dd>
+                <ul>
+                  <li>啟動流程與 U-Boot</li>
+                  <li>Linux 核心與 Device Tree</li>
+                  <li>根檔案系統設定（含 Debian）</li>
+                  <li>交叉編譯</li>
+                  <li>systemd 服務整合</li>
+                  <li>行程與行程間通訊（IPC）</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>AI 模型工程</dt>
+              <dd>
+                <ul>
+                  <li>CNN 與 ResNet 架構</li>
+                  <li>TensorFlow 與 Keras</li>
+                  <li>INT8 量化與定點運算</li>
+                  <li>模型輕量化與效能分析</li>
+                  <li>TinyML、RKNN NPU 與 Vitis AI DPU 部署</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>網路通訊</dt>
+              <dd>TCP/IP、MQTT</dd>
+            </div>
+            <div>
+              <dt>建置與開發工具</dt>
+              <dd>Yocto、PetaLinux、RKNN Toolkit、Vitis AI、Git、Docker、Makefile</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
 
     <section class="resume-section" aria-labelledby="research-title">
       <h2 id="research-title">研究與產學計畫</h2>
