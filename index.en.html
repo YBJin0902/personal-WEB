@@ -7,24 +7,33 @@
   <title>Shu Chun Huang | YBJin</title>
   <link rel="alternate" hreflang="zh-Hant" href="./index.html">
   <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/site-menu.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container header-layout">
-      <a class="brand" href="./index.en.html" aria-label="YBJin home">
-        <span class="brand-mark" aria-hidden="true">Y</span> YBJin
-      </a>
-      <div class="header-controls">
-        <nav class="navigation" aria-label="Main navigation">
-          <a href="./index.en.html" aria-current="page">Home</a>
-          <a href="./resume/index.en.html">Résumé</a>
-          <a href="./notes/index.en.html">Notes</a>
-        </nav>
-        <a class="language-switch" href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-label="切換至中文版">中文</a>
-      </div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Y</span> YBJin</div>
     </div>
   </header>
+
+  <details class="floating-menu">
+    <summary class="floating-trigger">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Site menu</span>
+    </summary>
+    <div class="floating-panel">
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="./index.en.html" aria-current="page">Home</a>
+        <a href="./resume/index.en.html">Résumé</a>
+        <a href="./notes/index.en.html">Notes</a>
+      </nav>
+      <div class="menu-actions">
+        <a class="language-switch" href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-label="切換至中文版">繁體中文</a>
+        <a href="https://github.com/YBJin0902">GitHub</a>
+      </div>
+    </div>
+  </details>
 
   <main class="container" id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="intro-title">

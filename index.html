@@ -7,24 +7,33 @@
   <title>黃書俊｜YBJin</title>
   <link rel="alternate" hreflang="en" href="./index.en.html">
   <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/site-menu.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="site-header">
     <div class="container header-layout">
-      <a class="brand" href="./index.html" aria-label="YBJin 首頁">
-        <span class="brand-mark" aria-hidden="true">Y</span> YBJin
-      </a>
-      <div class="header-controls">
-        <nav class="navigation" aria-label="主要導覽">
-          <a href="./index.html" aria-current="page">首頁</a>
-          <a href="./resume/index.html">簡歷</a>
-          <a href="./notes/index.html">筆記</a>
-        </nav>
-        <a class="language-switch" href="./index.en.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
-      </div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Y</span> YBJin</div>
     </div>
   </header>
+
+  <details class="floating-menu">
+    <summary class="floating-trigger">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">網站選單</span>
+    </summary>
+    <div class="floating-panel">
+      <nav class="navigation" aria-label="主要導覽">
+        <a href="./index.html" aria-current="page">首頁</a>
+        <a href="./resume/index.html">簡歷</a>
+        <a href="./notes/index.html">筆記</a>
+      </nav>
+      <div class="menu-actions">
+        <a class="language-switch" href="./index.en.html" lang="en" hreflang="en" aria-label="Switch to English">English</a>
+        <a href="https://github.com/YBJin0902">GitHub</a>
+      </div>
+    </div>
+  </details>
 
   <main class="container" id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="intro-title">
