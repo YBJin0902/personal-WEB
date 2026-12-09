@@ -45,11 +45,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.resume-results {
-  column-gap: 2rem;
-}
-
 .education-list,
+.competition-list,
 .resume-list {
   margin: 0;
   padding: 0;
@@ -120,8 +117,32 @@
   padding-block: 0.6rem;
 }
 
+.competition-list li + li,
 .resume-list li + li {
   border-top: 1px solid var(--rule);
+}
+
+.competition-list li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.competition-name {
+  font-weight: 650;
+}
+
+.competition-category {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.competition-result {
+  color: var(--accent);
+  white-space: nowrap;
 }
 
 .resume-list a {
@@ -135,8 +156,7 @@
 }
 
 @media (max-width: 49rem) {
-  .resume-overview,
-  .resume-results {
+  .resume-overview {
     grid-template-columns: 1fr;
     row-gap: 0;
   }
@@ -146,5 +166,19 @@
   .resume-grid,
   .research-entry {
     grid-template-columns: 1fr;
+  }
+
+  .competition-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .competition-event {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .competition-result {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
