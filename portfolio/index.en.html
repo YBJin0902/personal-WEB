@@ -118,12 +118,13 @@
           <dl>
             <div>
               <dt>Project Summary</dt>
-              <dd>The STA1295 prototype integrates vehicle communication and instrument cluster graphics. It decodes CAN and CAN FD frames into vehicle status, indicator lights, and warnings. Bench testing used CAN analyzers and simulated signals to verify frame exchange and display updates.</dd>
+              <dd>The project includes eight-layer PCB fabrication and the integration of vehicle communication and instrument cluster graphics on the STA1295. The software decodes CAN and CAN FD frames into vehicle status, indicator lights, and warnings. Bench testing used CAN analyzers and simulated signals to verify frame exchange and display updates.</dd>
             </div>
             <div>
               <dt>Technologies</dt>
               <dd>
                 <ul>
+                  <li>Eight-layer PCB fabrication for the instrument cluster hardware.</li>
                   <li>Yocto-built embedded Linux on the STA1295, with systemd initializing the CAN interfaces.</li>
                   <li>SocketCAN for CAN and CAN FD communication, and Unix domain sockets for inter-process messaging.</li>
                   <li>Wayland/Weston, EGL, and OpenGL ES 2.0 for rendering instrument values, icons, and warnings.</li>

@@ -118,12 +118,13 @@
           <dl>
             <div>
               <dt>摘要內容</dt>
-              <dd>在 STA1295 平台上整合車載通訊與數位儀錶畫面，將 CAN／CAN FD 訊框解析成車況、指示燈與警示資訊，再更新螢幕。階段測試以 CAN 分析儀和模擬訊號驗證收發與顯示流程。</dd>
+              <dd>專案涵蓋八層 PCB 硬體製作，以及 STA1295 平台的車載通訊與數位儀錶介面整合。系統將 CAN／CAN FD 訊框解析成車況、指示燈與警示資訊，再更新螢幕。階段測試以 CAN 分析儀和模擬訊號驗證收發與顯示流程。</dd>
             </div>
             <div>
               <dt>應用技術</dt>
               <dd>
                 <ul>
+                  <li>製作數位儀錶使用的八層 PCB。</li>
                   <li>以 Yocto 為 STA1295 建置嵌入式 Linux，透過 systemd 初始化 CAN 介面。</li>
                   <li>使用 SocketCAN 收發 CAN／CAN FD，並以 Unix domain socket 在程式間傳遞訊息。</li>
                   <li>整合 Wayland／Weston、EGL 與 OpenGL ES 2.0，繪製儀錶數值、圖示與警示。</li>
