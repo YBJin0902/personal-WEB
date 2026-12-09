@@ -71,7 +71,7 @@
           <dl>
             <div>
               <dt>Project Summary</dt>
-              <dd>The project aims to adapt Mini LED backlight zones to image content, ambient light, color temperature, and viewing distance. Linux determines the viewing conditions and passes dimming parameters to the FPGA, which adjusts each zone in sync with the image. Tests on a physical panel will evaluate brightness and color temperature.</dd>
+              <dd>The project aims to adapt Mini LED backlight zones to image content, ambient light, color temperature, and viewing distance. On Linux, a planned Adaptive Neuro-Fuzzy Inference System (ANFIS) will estimate dimming parameters from multimodal sensor data. The FPGA will apply them in sync with the image. Tests on a physical panel will evaluate brightness and color temperature.</dd>
             </div>
             <div>
               <dt>Technologies</dt>
@@ -79,6 +79,7 @@
                 <ul>
                   <li>ZCU104 (Zynq UltraScale+ MPSoC) with PetaLinux and AXI for passing control parameters between the processor and FPGA logic.</li>
                   <li>Ambient light, color temperature, and time-of-flight distance sensing for classifying viewing conditions.</li>
+                  <li>Planned multimodal ANFIS hybrid model, combining data-driven learning with fuzzy rules to estimate backlight brightness and color-temperature adjustments.</li>
                   <li>Planned quantized CNN acceleration, LVDS SerDes for video output, and PWM for per-zone brightness control.</li>
                 </ul>
               </dd>
