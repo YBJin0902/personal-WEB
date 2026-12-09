@@ -167,6 +167,8 @@ h3 {
 }
 
 .hero-figure {
+  width: min(100%, 21rem);
+  justify-self: center;
   overflow: hidden;
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
@@ -177,8 +179,6 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
 }
 
 .detail-page {
@@ -257,8 +257,8 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .hero-figure img {
-    aspect-ratio: 3 / 2;
+  .hero-figure {
+    width: min(100%, 17rem);
   }
 }
 
