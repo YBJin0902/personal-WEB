@@ -10,6 +10,7 @@
 | `notes/index.html`、`notes/index.en.html` | 中英文筆記索引 |
 | `assets/css/site.css` | 共用樣式 |
 | `assets/js/site-menu.js` | 浮動選單的拖移、位置保存與關閉操作 |
+| `assets/js/site-motion.js` | 簡歷、作品集和筆記的捲動進場動畫 |
 | `assets/js/home-animation.js` | 首頁的 3D 晶片動畫 |
 | `assets/js/vendor/three-r187.js` | 已打包的 Three.js r187 與同資料夾的 MIT 授權檔 |
 | `assets/images/` | 網站共用圖片 |

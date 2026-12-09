@@ -1,4 +1,6 @@
-const introDuration = 4400;
+const introDuration = 4600;
+const burstDuration = 1550;
+const turn = Math.PI * 2;
 const stage = document.querySelector(".chip-visual");
 
 async function startAnimation() {
@@ -18,13 +20,25 @@ async function startAnimation() {
 
 function buildChip(THREE) {
   const assembly = new THREE.Group();
-  const base = new THREE.MeshStandardMaterial({ color: 0x163c2e, roughness: 0.68 });
-  const surface = new THREE.MeshStandardMaterial({ color: 0x2b674e, roughness: 0.54 });
-  const packageMaterial = new THREE.MeshStandardMaterial({ color: 0x172820, roughness: 0.58 });
-  const die = new THREE.MeshStandardMaterial({ color: 0x33594b, roughness: 0.34, metalness: 0.18 });
-  const contacts = new THREE.MeshStandardMaterial({ color: 0xd4b36d, metalness: 0.35, roughness: 0.42 });
-  const traceMaterial = new THREE.LineBasicMaterial({ color: 0xc4a369 });
-  const signalMaterial = new THREE.MeshBasicMaterial({ color: 0xffde88 });
+  const substrate = new THREE.Group();
+  const core = new THREE.Group();
+  core.position.y = 0.24;
+  assembly.add(substrate, core);
+  const base = new THREE.MeshStandardMaterial({ color: 0x11382f, roughness: 0.65 });
+  const surface = new THREE.MeshStandardMaterial({ color: 0x124838, roughness: 0.46, metalness: 0.18 });
+  const packageMaterial = new THREE.MeshStandardMaterial({ color: 0x102528, roughness: 0.38 });
+  const die = new THREE.MeshStandardMaterial({ color: 0x1e826c, roughness: 0.26, metalness: 0.3 });
+  const contacts = new THREE.MeshStandardMaterial({ color: 0xe7c876, metalness: 0.35, roughness: 0.38 });
+  const platedEdge = new THREE.MeshBasicMaterial({ color: 0x409180 });
+  const coreLight = new THREE.MeshBasicMaterial({ color: 0x72ffce });
+  const traceMaterial = new THREE.LineBasicMaterial({ color: 0x48b59a });
+  const signalMaterial = new THREE.MeshBasicMaterial({ color: 0xb6ffdc });
+  const haloMaterial = new THREE.MeshBasicMaterial({
+    color: 0x3cffb8,
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+  });
 
   function addBox(parent, size, position, material) {
     const box = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
@@ -32,36 +46,45 @@ function buildChip(THREE) {
     parent.add(box);
   }
 
-  addBox(assembly, [3.18, 0.13, 3.18], [0, -0.085, 0], base);
-  addBox(assembly, [3.14, 0.025, 3.14], [0, -0.01, 0], surface);
-  addBox(assembly, [1.55, 0.21, 1.55], [0, 0.14, 0], packageMaterial);
-  addBox(assembly, [1.23, 0.045, 1.23], [0, 0.255, 0], die);
-  addBox(assembly, [0.45, 0.03, 0.45], [0, 0.285, 0], packageMaterial);
-  addBox(assembly, [0.3, 0.016, 0.3], [0, 0.305, 0], die);
+  addBox(substrate, [3.02, 0.14, 3.02], [0, -0.2, 0], base);
+  addBox(substrate, [3.07, 0.024, 3.07], [0, -0.13, 0], platedEdge);
+  addBox(assembly, [3.28, 0.12, 3.28], [0, -0.06, 0], base);
+  addBox(assembly, [3.23, 0.025, 3.23], [0, 0, 0], surface);
+  addBox(assembly, [1.49, 0.05, 1.49], [0, 0.038, 0], contacts);
+  addBox(core, [1.56, 0.17, 1.56], [0, -0.08, 0], packageMaterial);
+  addBox(core, [1.27, 0.042, 1.27], [0, 0.02, 0], platedEdge);
+  addBox(core, [1.18, 0.074, 1.18], [0, 0.06, 0], die);
+  addBox(core, [0.66, 0.022, 0.66], [0, 0.103, 0], packageMaterial);
+  addBox(core, [0.26, 0.018, 0.26], [0, 0.118, 0], coreLight);
 
-  const contactGeometry = new THREE.BoxGeometry(0.085, 0.035, 0.26);
+  const contactGeometry = new THREE.BoxGeometry(0.08, 0.037, 0.25);
   const viaGeometry = new THREE.CylinderGeometry(0.044, 0.044, 0.019, 10);
-  const signalGeometry = new THREE.SphereGeometry(0.045, 10, 8);
+  const signalGeometry = new THREE.SphereGeometry(0.033, 8, 6);
+  const haloGeometry = new THREE.SphereGeometry(0.077, 8, 6);
   const signals = [];
 
   for (let side = 0; side < 4; side += 1) {
     const edge = new THREE.Group();
-    edge.rotation.y = side * Math.PI / 2;
+    edge.rotation.y = side * turn / 4;
     assembly.add(edge);
+    const coreEdge = new THREE.Group();
+    coreEdge.rotation.y = edge.rotation.y;
+    core.add(coreEdge);
 
-    for (let index = 0; index < 6; index += 1) {
-      const x = (index - 2.5) * 0.205;
-      const outerX = x * 1.48;
-      const outerZ = 1.31 + (index % 2) * 0.09;
+    for (let index = 0; index < 8; index += 1) {
+      const x = (index - 3.5) * 0.167;
+      const outerX = x * 1.6;
+      const outerZ = 1.35 + (index % 2) * 0.13;
       const contact = new THREE.Mesh(contactGeometry, contacts);
-      contact.position.set(x, 0.03, 0.83);
+      contact.position.set(x, 0.037, 0.8);
       edge.add(contact);
+      addBox(coreEdge, [0.034, 0.011, 0.16], [x * 0.8, 0.101, 0.455], index % 2 ? platedEdge : coreLight);
 
       const route = [
-        new THREE.Vector3(x, 0.013, 0.91),
-        new THREE.Vector3(x, 0.013, 1.02),
-        new THREE.Vector3(outerX, 0.013, 1.17),
-        new THREE.Vector3(outerX, 0.013, outerZ),
+        new THREE.Vector3(x, 0.024, 0.89),
+        new THREE.Vector3(x, 0.024, 1.04),
+        new THREE.Vector3(outerX, 0.024, 1.17),
+        new THREE.Vector3(outerX, 0.024, outerZ),
       ];
       edge.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(route), traceMaterial));
 
@@ -69,14 +92,15 @@ function buildChip(THREE) {
       via.position.copy(route[3]);
       edge.add(via);
 
-      if (index === 2) {
+      if (index % 2 === 0) {
         const path = new THREE.CurvePath();
         for (let point = 1; point < route.length; point += 1) {
           path.add(new THREE.LineCurve3(route[point - 1], route[point]));
         }
-        const signal = new THREE.Mesh(signalGeometry, signalMaterial);
+        const signal = new THREE.Group();
+        signal.add(new THREE.Mesh(signalGeometry, signalMaterial), new THREE.Mesh(haloGeometry, haloMaterial));
         edge.add(signal);
-        signals.push({ path, signal });
+        signals.push({ path, signal, offset: index / 8 + side * 0.12 });
       }
     }
   }
@@ -85,31 +109,61 @@ function buildChip(THREE) {
   const opening = new THREE.CylinderGeometry(0.067, 0.067, 0.024, 18);
   for (const [x, z] of [[-1.29, -1.29], [-1.29, 1.29], [1.29, -1.29], [1.29, 1.29]]) {
     const ring = new THREE.Mesh(collar, contacts);
-    ring.position.set(x, 0.014, z);
+    ring.position.set(x, 0.03, z);
     assembly.add(ring);
     const center = new THREE.Mesh(opening, base);
     center.position.copy(ring.position);
     assembly.add(center);
   }
 
-  return { assembly, signals };
+  return { assembly, core, substrate, coreLight, signals };
+}
+
+function buildOrbits(THREE) {
+  function arc(radius, start, length, color, opacity) {
+    const points = [];
+    const steps = Math.ceil(64 * length / turn);
+    for (let step = 0; step <= steps; step += 1) {
+      const angle = start + step / steps * length;
+      points.push(new THREE.Vector3(Math.cos(angle) * radius, 0, Math.sin(angle) * radius));
+    }
+    const material = new THREE.LineBasicMaterial({ color, opacity, transparent: true, depthWrite: false });
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material);
+  }
+
+  const platform = new THREE.Group();
+  platform.position.y = -0.6;
+  platform.add(arc(2.65, 0, turn, 0x5aa491, 0.55), arc(2.88, 0, turn, 0x44685e, 0.66));
+  const sweep = new THREE.Group();
+  platform.add(sweep);
+  for (let quarter = 0; quarter < 4; quarter += 1) {
+    const start = quarter * turn / 4;
+    sweep.add(arc(2.89, start, 0.56, 0x9dffcc, 0.9));
+    sweep.add(arc(2.72, start + 0.66, 0.16, 0xffcf73, 0.95));
+    sweep.add(arc(2.98, start + 0.42, 0.09, 0x5acac1, 0.84));
+  }
+
+  const waves = [arc(1, 0, turn, 0x9dffce, 0), arc(1, 0, turn, 0x48cfb1, 0)];
+  platform.add(...waves);
+  return { platform, sweep, waves };
 }
 
 function mountScene(THREE, canvas, context) {
   const renderer = new THREE.WebGLRenderer({ canvas, context });
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-4, 4, 2.05, -2.05, 0.1, 40);
-  camera.position.set(4.3, 5.5, 6.6);
-  camera.lookAt(0, 0, 0);
+  const camera = new THREE.OrthographicCamera(-4, 4, 2.38, -2.38, 0.1, 40);
+  camera.position.set(4.1, 5.8, 7.4);
+  camera.lookAt(0, -0.04, 0);
 
-  const { assembly, signals } = buildChip(THREE);
-  scene.add(assembly);
-  scene.add(new THREE.HemisphereLight(0xf3fff7, 0x8a906f, 1.65));
-  const keyLight = new THREE.DirectionalLight(0xfff2d6, 1.8);
+  const { assembly, core, substrate, coreLight, signals } = buildChip(THREE);
+  const { platform, sweep, waves } = buildOrbits(THREE);
+  scene.add(platform, assembly);
+  scene.add(new THREE.HemisphereLight(0xdaffef, 0x3a6e80, 1.48));
+  const keyLight = new THREE.DirectionalLight(0xf6ffdd, 2.2);
   keyLight.position.set(-4, 7, 5);
   scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(0xb0d8c0, 0.75);
+  const fillLight = new THREE.DirectionalLight(0x63f3e1, 1.5);
   fillLight.position.set(4, 2, -4);
   scene.add(fillLight);
 
@@ -117,6 +171,8 @@ function mountScene(THREE, canvas, context) {
   const target = { x: 0, y: 0 };
   const tilt = { x: 0, y: 0 };
   let elapsed = reduceMotion.matches ? introDuration : 0;
+  let burst = burstDuration;
+  let sweepAngle = 0.85;
   let lastFrame = null;
   let frame = 0;
   let visible = false;
@@ -124,16 +180,35 @@ function mountScene(THREE, canvas, context) {
   function draw() {
     const progress = elapsed / introDuration;
     const ease = 1 - (1 - progress) ** 3;
-    assembly.rotation.y = -0.24 - 0.9 * (1 - ease) + tilt.x;
-    assembly.rotation.x = tilt.y;
-    assembly.position.y = Math.sin(Math.PI * progress) * 0.15;
+    const separation = (1 - progress) ** 3;
+    const burstProgress = burst / burstDuration;
+    const lift = Math.sin(Math.PI * burstProgress) * (1 - burstProgress);
+    assembly.rotation.y = -0.22 - 2.75 * (1 - ease) + tilt.x;
+    assembly.rotation.x = tilt.y + separation * 0.26;
+    assembly.position.y = Math.sin(Math.PI * progress) * 0.19 + lift * 0.18;
+    core.position.y = 0.24 + separation * 0.97 + lift * 0.52;
+    core.rotation.y = separation * 0.65;
+    substrate.position.y = -separation * 0.68;
+    sweep.rotation.y = sweepAngle;
+    coreLight.color.setHSL(0.42, 0.96, 0.65 + 0.18 * Math.sin(Math.PI * progress) + 0.16 * lift);
 
-    for (const [index, { signal, path }] of signals.entries()) {
-      signal.visible = progress < 1;
+    const signalTime = progress < 1 ? elapsed : burst;
+    for (const { signal, path, offset } of signals) {
+      signal.visible = (elapsed > 540 && progress < 0.95) || burst < burstDuration;
       if (signal.visible) {
-        const travel = (elapsed / 670 + index / signals.length) % 1;
+        const travel = (signalTime / 820 + offset) % 1;
         signal.position.copy(path.getPoint(travel));
-        signal.position.y += 0.025;
+        signal.position.y += 0.046;
+      }
+    }
+
+    const waveTime = burst < burstDuration ? burst : elapsed - 580;
+    for (const [index, wave] of waves.entries()) {
+      const spread = (waveTime - index * 240) / 900;
+      wave.visible = spread > 0 && spread < 1;
+      if (wave.visible) {
+        wave.scale.setScalar(0.67 + Math.sqrt(spread) * 2.62);
+        wave.material.opacity = (1 - spread) ** 1.5 * 0.96;
       }
     }
     renderer.render(scene, camera);
@@ -146,9 +221,13 @@ function mountScene(THREE, canvas, context) {
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
     renderer.setSize(clientWidth, clientHeight, false);
-    const halfWidth = 2.05 * clientWidth / clientHeight;
+    const aspect = clientWidth / clientHeight;
+    const halfHeight = Math.max(2.38, 3.58 / aspect);
+    const halfWidth = halfHeight * aspect;
     camera.left = -halfWidth;
     camera.right = halfWidth;
+    camera.top = halfHeight;
+    camera.bottom = -halfHeight;
     camera.updateProjectionMatrix();
     draw();
   }
@@ -156,7 +235,12 @@ function mountScene(THREE, canvas, context) {
   function animate(now) {
     frame = 0;
     if (lastFrame !== null) {
-      elapsed = Math.min(introDuration, elapsed + now - lastFrame);
+      const delta = now - lastFrame;
+      if (elapsed < introDuration || burst < burstDuration) {
+        sweepAngle += Math.min(delta, 32) * (burst < burstDuration ? 0.002 : 0.00072);
+      }
+      elapsed = Math.min(introDuration, elapsed + delta);
+      burst = Math.min(burstDuration, burst + delta);
     }
     lastFrame = now;
     tilt.x += (target.x - tilt.x) * 0.18;
@@ -164,7 +248,7 @@ function mountScene(THREE, canvas, context) {
     draw();
 
     const stillTilting = Math.abs(target.x - tilt.x) + Math.abs(target.y - tilt.y) > 0.001;
-    if (elapsed < introDuration || stillTilting) {
+    if (elapsed < introDuration || burst < burstDuration || stillTilting) {
       scheduleFrame();
     } else {
       lastFrame = null;
@@ -193,13 +277,26 @@ function mountScene(THREE, canvas, context) {
   });
   const layout = new ResizeObserver(resize);
 
+  function energize() {
+    if (!reduceMotion.matches && elapsed >= introDuration) {
+      burst = 0;
+      scheduleFrame();
+    }
+  }
+
+  canvas.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") {
+      energize();
+    }
+  });
+  canvas.addEventListener("pointerup", energize);
   canvas.addEventListener("pointermove", (event) => {
     if (reduceMotion.matches || event.pointerType === "touch") {
       return;
     }
     const bounds = canvas.getBoundingClientRect();
-    target.x = (2 * (event.clientX - bounds.left) / bounds.width - 1) * 0.34;
-    target.y = (2 * (event.clientY - bounds.top) / bounds.height - 1) * 0.16;
+    target.x = (2 * (event.clientX - bounds.left) / bounds.width - 1) * 0.48;
+    target.y = (2 * (event.clientY - bounds.top) / bounds.height - 1) * 0.24;
     scheduleFrame();
   });
   canvas.addEventListener("pointerleave", () => {
@@ -211,6 +308,7 @@ function mountScene(THREE, canvas, context) {
     if (reduceMotion.matches) {
       stopFrames();
       elapsed = introDuration;
+      burst = burstDuration;
       target.x = tilt.x = 0;
       target.y = tilt.y = 0;
       draw();
