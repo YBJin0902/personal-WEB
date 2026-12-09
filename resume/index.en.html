@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shu Chun Huang's résumé, including research, industry collaborations, and projects in embedded firmware, Linux, FPGAs, and edge AI.">
+  <title>Résumé | Shu Chun Huang</title>
+  <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="./resume.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-layout">
+      <a class="brand" href="../index.en.html" aria-label="YBJin home">
+        <span class="brand-mark" aria-hidden="true">Y</span> YBJin
+      </a>
+      <div class="header-controls">
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="../index.en.html">Home</a>
+          <a href="./index.en.html" aria-current="page">Résumé</a>
+          <a href="../notes/index.en.html">Notes</a>
+        </nav>
+        <a class="language-switch" href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-label="切換至中文版">中文</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container detail-page" id="main" tabindex="-1">
+    <header class="page-intro resume-intro">
+      <h1>Shu Chun Huang</h1>
+      <p class="resume-name" lang="zh-Hant">黃書俊</p>
+      <p class="resume-focus">Embedded Systems and Firmware Development</p>
+      <p>I am pursuing a master's degree in Computer Science and Information Engineering at National Formosa University. My research focuses on embedded systems, FPGA hardware design, and edge AI. My work spans MCU peripheral drivers, RTOS integration, embedded Linux, display control, and quantized model deployment. I document what I learn in technical notes.</p>
+    </header>
+
+    <div class="resume-overview">
+      <section class="resume-section" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <h3>National Formosa University</h3>
+        <ul class="education-list">
+          <li>
+            <p>M.S. in Computer Science and Information Engineering, in progress</p>
+            <span class="resume-date"><time datetime="2025-09">Sep 2025</time> to present</span>
+          </li>
+          <li>
+            <p>B.S. in Computer Science and Information Engineering</p>
+            <span class="resume-date"><time datetime="2020-09">Sep 2020</time> to <time datetime="2025-09">Sep 2025</time></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical Skills</h2>
+        <dl class="resume-grid skills">
+          <div>
+            <dt>MCU Firmware</dt>
+            <dd>C/C++, Arm Cortex-M, STM32 and HT32, startup code and linker scripts, peripheral drivers, and FreeRTOS.</dd>
+          </div>
+          <div>
+            <dt>Embedded Linux</dt>
+            <dd>Yocto, PetaLinux, Debian, the Linux kernel, device trees, systemd, and user-space applications.</dd>
+          </div>
+          <div>
+            <dt>FPGA and Hardware Design</dt>
+            <dd>Verilog RTL, Vivado, custom IP, AXI and DMA, plus schematic capture and PCB design in Altium Designer.</dd>
+          </div>
+          <div>
+            <dt>Edge AI</dt>
+            <dd>Python, TensorFlow, CNNs and ResNet, INT8 quantization, TinyML, deployment with RKNN on NPUs and Vitis AI on DPUs.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="resume-section" aria-labelledby="research-title">
+      <h2 id="research-title">Research and Industry Collaboration</h2>
+      <div class="research-list">
+        <article class="research-entry">
+          <span class="resume-date"><time datetime="2026-06">Jun 2026</time> to present</span>
+          <div>
+            <h3>FPGA-Based Mini LED Backlight Local Dimming with Multimodal AI</h3>
+            <p class="research-type">NSTC industry–academia research project</p>
+            <p>I handle system architecture and development. On a Zynq UltraScale+ MPSoC, I integrate LVDS SerDes IP, PWM backlight control, and a CNN accelerator to study how ambient light, color temperature, and distance readings can guide local dimming.</p>
+          </div>
+        </article>
+        <article class="research-entry">
+          <span class="resume-date"><time datetime="2025-06">Jun 2025</time> to <time datetime="2026-05">May 2026</time></span>
+          <div>
+            <h3>Embedded Edge Machine Learning for Mini LED Local Dimming</h3>
+            <p class="research-type">NSTC industry–academia research project</p>
+            <p>I integrated Debian, DRM/KMS display control, and CA-310 optical measurements on an RK3588, then deployed the model to its NPU with RKNN. In project tests, ResNet 5L reduced average NPU execution time by about 71.5% and memory traffic by about 72.9% compared with ResNet 20L, while correctly classifying the same test samples.</p>
+          </div>
+        </article>
+        <article class="research-entry">
+          <span class="resume-date"><time datetime="2025-03">Mar 2025</time> to <time datetime="2025-12">Dec 2025</time></span>
+          <div>
+            <h3>Automotive Digital Instrument Cluster</h3>
+            <p class="research-type">Industry–academia collaboration</p>
+            <p>I built an embedded Linux system for the STA1295 with Yocto, integrated CAN Bus and CAN FD using SocketCAN, and implemented the instrument cluster graphics with OpenGL ES.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="resume-section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected Projects</h2>
+      <div class="resume-grid">
+        <article class="project-card">
+          <h3>HT32-Based Ambient Light Classification and Proximity Alert System</h3>
+          <p>Uses FreeRTOS to coordinate ambient light sampling, INT8 inference, and ultrasonic ranging. Sends status updates to a Windows monitoring application over USB HID.</p>
+          <a class="resume-link" href="https://github.com/YBJin0902/HT32-Based-Ambient-Light-Classification-and-Proximity-Alert-System">HT32 project source code</a>
+        </article>
+        <article class="project-card">
+          <h3>Embedded Linux Development on STM32MP157F-DK2</h3>
+          <p>Uses Docker and Yocto for the development environment, with Wi-Fi network services, DRM display output, and an interactive application.</p>
+          <a class="resume-link" href="https://github.com/YBJin0902/STM32MP157_Dev">STM32MP157F development notes</a>
+        </article>
+        <article class="project-card">
+          <h3>Multi-Sensor IoT Beehive</h3>
+          <p>Tracks hive temperature, humidity, honey weight, and bee traffic. Aggregates readings over LoRa and uploads them to the cloud over NB-IoT.</p>
+        </article>
+        <article class="project-card">
+          <h3>Smart IoT Inventory System</h3>
+          <p>Integrates electronic paper, RFID, and Wi-Fi to bring storage container, shelf, and access control data into an inventory system.</p>
+        </article>
+        <article class="project-card">
+          <h3>Nighttime Road Detection and Rider Protection for Low-Speed Vehicles</h3>
+          <p>Uses a camera to detect distortions in a laser pattern projected onto the road. An HT32F52352 alerts the rider when it detects an uneven surface.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="resume-section" aria-labelledby="awards-title">
+      <h2 id="awards-title">Competition Awards</h2>
+      <ul class="competition-list">
+        <li>
+          <time class="resume-date" datetime="2026">2026</time>
+          <div class="competition-event">
+            <span class="competition-name">National Student Project Competition for Colleges and Secondary Schools</span>
+            <span class="competition-category">Graduate Division, Electrical Engineering, Computing and AI Applications · Edge AI Inspection and Automatic Calibration for Mini LED Local Dimming</span>
+          </div>
+          <strong class="competition-result">Distinction</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <div class="competition-event">
+            <span class="competition-name">18th Holtek MCU Design Contest</span>
+            <span class="competition-category">Creative Product Design Division</span>
+          </div>
+          <strong class="competition-result">Silver Medal</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <div class="competition-event">
+            <span class="competition-name">18th Holtek MCU Design Contest</span>
+            <span class="competition-category">Smart Bicycle and Health Technology Application Award</span>
+          </div>
+          <strong class="competition-result">First Place</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <span class="competition-event competition-name">2nd Andes RISC-V Design Contest</span>
+          <strong class="competition-result">Silver Medal</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <span class="competition-event competition-name">5th Hand-in-Hand Smart Innovation Application Awards for Technical and Vocational Schools</span>
+          <strong class="competition-result">Third Place</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <span class="competition-event competition-name">20th Y.S. Award for Creativity</span>
+          <strong class="competition-result">Honorable Mention</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <span class="competition-event competition-name">TUPC Programming Competition</span>
+          <strong class="competition-result">Honorable Mention</strong>
+        </li>
+        <li>
+          <span class="resume-date">Academic Year 111, Semester 2</span>
+          <span class="competition-event competition-name">University Student Project Competition</span>
+          <strong class="competition-result">Third Place</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2022">2022</time>
+          <span class="competition-event competition-name">4th Hand-in-Hand Smart Innovation Application Awards for Technical and Vocational Schools</span>
+          <strong class="competition-result">Merit Award</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2022">2022</time>
+          <div class="competition-event">
+            <span class="competition-name">17th Holtek MCU Design Contest</span>
+            <span class="competition-category">Creative Product Design Division</span>
+          </div>
+          <strong class="competition-result">Silver Medal</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2022">2022</time>
+          <div class="competition-event">
+            <span class="competition-name">17th Holtek MCU Design Contest</span>
+            <span class="competition-category">Wireless Innovation Application Award (<span lang="zh-Hant">欣宏電子</span>)</span>
+          </div>
+          <strong class="competition-result">Third Place</strong>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2022">2022</time>
+          <div class="competition-event">
+            <span class="competition-name">17th Holtek MCU Design Contest</span>
+            <span class="competition-category">Smart Electronics Industry Innovation Application Award</span>
+          </div>
+          <strong class="competition-result">Third Place</strong>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resume-section" aria-labelledby="participation-title">
+      <h2 id="participation-title">Competition Participation</h2>
+      <ul class="competition-list">
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <span class="competition-event competition-name">23rd Macronix Golden Silicon Awards for Semiconductor Design and Applications</span>
+          <span class="competition-result">Participant</span>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2023">2023</time>
+          <span class="competition-event competition-name">MediaTek Genius for Home Digital Social Innovation Competition</span>
+          <span class="competition-result">Participant</span>
+        </li>
+        <li>
+          <time class="resume-date" datetime="2022">2022</time>
+          <span class="competition-event competition-name">Technical and Vocational Cup National Hackathon</span>
+          <span class="competition-result">Participant</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resume-section" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications and Presentations</h2>
+      <ul class="resume-list">
+        <li><time datetime="2027">2027</time><span>AAIML 2027. Co-author, abstract accepted.</span></li>
+        <li><time datetime="2023">2023</time><span>ICETA. Co-authored a study on measuring bee activity and honey production with an IoT beehive.</span></li>
+        <li><time datetime="2023">2023</time><span>Symposium on Consumer Electronics. Co-authored a paper on the design and implementation of a smart IoT inventory system.</span></li>
+        <li><time datetime="2023">2023</time><span>Co-author in <i>New Electronics</i>. <a href="https://www.mem.com.tw/%E6%84%9F%E6%B8%AC%E7%B5%90%E5%90%88lora%E5%82%B3%E8%BC%B8%E3%80%80iot%E8%9C%82%E7%AE%B1%E5%AF%A6%E7%8F%BE%E9%A4%8A%E8%9C%82%E7%B2%BE%E6%BA%96%E7%AE%A1%E7%90%861/" hreflang="zh-Hant">Sensor and LoRa integration for precision beekeeping (in Chinese)</a>.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <span>Shu Chun Huang · YBJin</span>
+      <a href="https://github.com/YBJin0902">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
