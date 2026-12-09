@@ -64,8 +64,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.skills > div,
-.project-card {
+.skills > div {
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--rule);
   border-radius: 0.65rem;
@@ -73,13 +72,8 @@
 }
 
 .skills dd,
-.project-card p,
 .research-entry p {
   color: var(--muted);
-}
-
-.project-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .research-entry {
@@ -100,13 +94,6 @@
 .research-type {
   margin-bottom: 0.45rem;
   font-size: 0.9375rem;
-}
-
-.resume-link {
-  display: inline-block;
-  margin-top: 0.65rem;
-  color: var(--accent);
-  font-weight: 650;
 }
 
 .resume-list li {
@@ -149,7 +136,6 @@
   color: var(--accent);
 }
 
-.resume-link:hover,
 .resume-list a:hover {
   color: var(--accent-hover);
   text-decoration-thickness: 2px;

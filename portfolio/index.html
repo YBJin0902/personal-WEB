@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黃書俊的作品集，包含嵌入式韌體、Linux 與物聯網專案。">
+  <title>作品集｜黃書俊</title>
+  <link rel="alternate" hreflang="en" href="./index.en.html">
+  <link rel="stylesheet" href="../assets/css/site.css?v=drag-1">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script src="../assets/js/site-menu.js?v=drag-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="container header-layout">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Y</span> YBJin</div>
+    </div>
+  </header>
+
+  <details class="floating-menu">
+    <summary class="floating-trigger">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">網站選單</span>
+    </summary>
+    <div class="floating-panel">
+      <nav class="navigation" aria-label="主要導覽">
+        <a href="../index.html">首頁</a>
+        <a href="../resume/index.html">簡歷</a>
+        <a href="./index.html" aria-current="page">作品集</a>
+        <a href="../notes/index.html">筆記</a>
+      </nav>
+      <div class="menu-actions">
+        <a class="language-switch" href="./index.en.html" lang="en" hreflang="en" aria-label="Switch to English">English</a>
+        <a href="https://github.com/YBJin0902">GitHub</a>
+      </div>
+    </div>
+  </details>
+
+  <main class="container detail-page" id="main" tabindex="-1">
+    <header class="page-intro">
+      <h1>作品集</h1>
+      <p>嵌入式韌體、Linux 與物聯網的實作作品。</p>
+    </header>
+
+    <section class="portfolio-section" aria-labelledby="github-projects">
+      <h2 id="github-projects">GitHub 專案</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>基於 HT32 的環境光辨識與接近警示系統</h3>
+          <p>以 FreeRTOS 整合環境光取樣、INT8 推論與超音波測距，透過 USB HID 將狀態傳到 Windows 監測程式。</p>
+          <a class="project-link" href="https://github.com/YBJin0902/HT32-Based-Ambient-Light-Classification-and-Proximity-Alert-System">HT32 專案原始碼</a>
+        </article>
+        <article class="project-card">
+          <h3>STM32MP157F-DK2 嵌入式 Linux 開發</h3>
+          <p>以 Docker 與 Yocto 建立開發環境，實作 Wi-Fi 網路服務、DRM 圖形顯示及互動式應用程式。</p>
+          <a class="project-link" href="https://github.com/YBJin0902/STM32MP157_Dev">STM32MP157F 開發紀錄</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="student-projects">
+      <h2 id="student-projects">專題作品</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>多重感測器 IoT 蜂箱</h3>
+          <p>監測箱內溫濕度、蜂蜜重量與蜜蜂進出次數，透過 LoRa 匯集資料，再由 NB-IoT 上傳至雲端。</p>
+        </article>
+        <article class="project-card">
+          <h3>智慧物料盤點之物聯網系統</h3>
+          <p>整合電子紙、RFID 與 Wi-Fi，將貨櫃、貨架及門禁資料納入盤點系統。</p>
+        </article>
+        <article class="project-card">
+          <h3>慢速載具夜間雷射投影道路辨識與防護</h3>
+          <p>透過相機辨識路面雷射投影的變形，由 HT32F52352 在路面異常時發出騎乘警示。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <span>黃書俊 · YBJin</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+.portfolio-section {
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.portfolio-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.project-card h3 {
+  font-size: 1.125rem;
+}
+
+.project-card p {
+  color: var(--muted);
+}
+
+.project-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.3rem;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.project-link:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}

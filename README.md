@@ -1,11 +1,12 @@
 # 黃書俊的個人網站
 
-個人簡歷與技術筆記，使用 HTML、CSS 與 JavaScript 製作，可直接由 GitHub Pages 提供網頁。
+個人簡歷、作品集與技術筆記，使用 HTML、CSS 與 JavaScript 製作，可直接由 GitHub Pages 提供網頁。
 
 | 檔案或目錄 | 用途 |
 | --- | --- |
 | `index.html`、`index.en.html` | 中英文首頁 |
-| `resume/index.html`、`resume/index.en.html` | 中英文簡歷與專案 |
+| `resume/index.html`、`resume/index.en.html` | 中英文簡歷 |
+| `portfolio/index.html`、`portfolio/index.en.html` | 中英文作品集 |
 | `notes/index.html`、`notes/index.en.html` | 中英文筆記索引 |
 | `assets/css/site.css` | 共用樣式 |
 | `assets/js/site-menu.js` | 浮動選單的拖移、位置保存與關閉操作 |
