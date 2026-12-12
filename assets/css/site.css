@@ -339,8 +339,7 @@ html[lang="en"] .intro h1 {
 }
 
 .note-topic,
-.note-source,
-.site-footer {
+.note-source {
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -352,10 +351,68 @@ html[lang="en"] .intro h1 {
 
 .site-footer {
   border-top: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .footer-layout {
-  min-height: 4.25rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 2rem;
+  padding-block: 1.25rem;
+  padding-inline-end: calc(3.75rem + env(safe-area-inset-right, 0px));
+}
+
+.footer-name {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.footer-name span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.footer-contact {
+  min-width: 0;
+  font-style: normal;
+}
+
+.footer-contact-title {
+  margin-bottom: 0.2rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.footer-contact-details,
+.footer-contact-details > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.footer-contact-details {
+  gap: 0.2rem 1.5rem;
+}
+
+.footer-contact-details > div {
+  gap: 0 0.5rem;
+}
+
+.footer-contact-details dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact-details a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.footer-contact-details a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -450,6 +507,20 @@ html[lang="en"] .intro h1 {
 
   .hero-figure {
     width: min(100%, 17rem);
+  }
+
+  .footer-layout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-contact-details {
+    flex-direction: column;
+  }
+
+  .footer-contact-details > div {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
   }
 }
 
