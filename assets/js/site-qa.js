@@ -207,7 +207,7 @@
       en: "The portfolio includes Mini LED local dimming, an automotive instrument cluster, a smart beehive, and an IoT inventory system.",
     },
     {
-      match: /簡歷|履歷|學歷|就讀|學校|讀書|自我介紹|你是誰|黃書俊|\b(?:education|university|resume|résumé|who are you|about yourself|about you|shu chun huang)\b/i,
+      match: /簡歷|履歷|學歷|就讀|學校|讀書|自我介紹|你是誰|黃書俊|\b(?:education|university|resume|who are you|about yourself|about you|shu chun huang)\b/i,
       priority: 3,
       page: "resume/",
       hash: "#education-title",
@@ -258,7 +258,9 @@
   let lastTopic;
 
   function findAnswer(question) {
-    const normalized = question.normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-");
+    const normalized = question.normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[\u2010-\u2015\u2212]/g, "-");
     const detail = detailPatterns.find(([, pattern]) => pattern.test(normalized))?.[0];
     let topic;
     let score = 0;
