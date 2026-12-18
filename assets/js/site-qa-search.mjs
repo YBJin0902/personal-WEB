@@ -1,6 +1,6 @@
 import { env, pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm";
 import { model, modelOptions, embeddingOptions } from "./site-qa-model.mjs";
-import { prepareRanking, rankPassages } from "./site-qa-rank.mjs";
+import { expandQuestion, prepareRanking, rankPassages } from "./site-qa-rank.mjs?v=2";
 
 const indexUrl = new URL("../data/site-qa-index.json", import.meta.url);
 env.backends.onnx.wasm.numThreads = 1;
@@ -32,8 +32,11 @@ function prepare() {
 async function search(question, context) {
   const [index, embed] = await prepare();
   const query = context ? context + "\n" + question : question;
-  const output = await embed(query, embeddingOptions);
-  return rankPassages(index, output.data, question, context);
+  const expanded = expandQuestion(question, context);
+  const output = await embed(expanded === query ? query : [query, expanded], embeddingOptions);
+  const originalVector = output.data.subarray(0, index.dimensions);
+  const expandedVector = expanded === query ? originalVector : output.data.subarray(index.dimensions);
+  return rankPassages(index, originalVector, question, context, expandedVector);
 }
 
 self.addEventListener("message", async ({ data }) => {

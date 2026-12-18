@@ -8,7 +8,7 @@
 
   const scriptUrl = document.currentScript.src;
   const siteRoot = new URL("../../", scriptUrl);
-  const searchUrl = new URL("site-qa-search.mjs?v=1", scriptUrl);
+  const searchUrl = new URL("site-qa-search.mjs?v=2", scriptUrl);
   const english = document.documentElement.lang.startsWith("en");
   const language = english ? "en" : "zh";
   const pageName = english ? "index.en.html" : "index.html";
