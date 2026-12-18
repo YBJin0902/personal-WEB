@@ -6,7 +6,9 @@
     return;
   }
 
-  const siteRoot = new URL("../../", document.currentScript.src);
+  const scriptUrl = document.currentScript.src;
+  const siteRoot = new URL("../../", scriptUrl);
+  const searchUrl = new URL("site-qa-search.mjs?v=1", scriptUrl);
   const english = document.documentElement.lang.startsWith("en");
   const language = english ? "en" : "zh";
   const pageName = english ? "index.en.html" : "index.html";
@@ -14,25 +16,33 @@
     title: "Site Q&A",
     entry: "Ask a question",
     close: "Close",
-    help: "Ask about skills, projects, or notes. You can follow up with “What tools did you use?”",
+    help: "Ask about the résumé, portfolio, or public notes in English or Chinese.",
     question: "Your question",
     placeholder: "e.g. Mini LED",
     submit: "Ask",
     more: "Read more",
     email: "Send an email",
     fallback: "I can answer common questions about skills, projects, notes, and contact information. Try one of the suggested questions.",
+    loading: "Loading the search model for the first time (about 47 MB)…",
+    searching: "Searching the public sources…",
+    unavailable: "Semantic search is unavailable. Showing the FAQ response.",
+    empty: "I couldn’t find a closely related passage. Try adding a project name or describe what you want to know in a little more detail.",
     prompts: ["Which MCUs?", "Mini LED project", "Technical skills", "Where are the notes?"],
   } : {
     title: "網站問答",
     entry: "問答",
     close: "關閉",
-    help: "可以詢問技能、專案或筆記，也可以接著問「用了哪些技術？」",
+    help: "可以用自己的問法，詢問簡歷、作品集和公開筆記中的內容。",
     question: "你的問題",
     placeholder: "例如 Mini LED 專案",
     submit: "送出",
     more: "查看詳情",
     email: "寄送 Email",
     fallback: "我可以回答技能、專案、筆記和聯絡方式的常見問題。你也可以點選上方的問題試試看。",
+    loading: "首次載入語意搜尋模型（約 47 MB）…",
+    searching: "正在搜尋公開資料…",
+    unavailable: "語意搜尋暫時無法使用。以下是常見問答的回答。",
+    empty: "找不到和問題足夠相關的原文。可以補上專案名稱，或多描述一點你想知道的細節。",
     prompts: ["熟悉哪些 MCU？", "Mini LED 專案", "有哪些技術技能？", "技術筆記在哪裡？"],
   };
 
@@ -256,6 +266,12 @@
   ];
   const followUp = /^(?:那|這個|該專案|它|接著|\b(?:and|then|what about it|how about it|for that project)\b)/i;
   let lastTopic;
+  let previousQuestion = "";
+  let searchWorker;
+  let searchReady = false;
+  let searchUnavailable = false;
+  let requestId = 0;
+  let activeSearch;
 
   function findAnswer(question) {
     const normalized = question.normalize("NFKD")
@@ -287,14 +303,22 @@
     return null;
   }
 
-  function showAnswer(question) {
-    const match = findAnswer(question);
+  function showPrompt(question, message) {
     const prompt = document.createElement("p");
     prompt.className = "qa-question";
     prompt.textContent = question;
+    const status = document.createElement("p");
+    status.textContent = message;
+    result.replaceChildren(prompt, status);
+  }
+
+  function showFaq(question) {
+    const match = findAnswer(question);
+    showPrompt(question, copy.unavailable);
     const answer = document.createElement("p");
     answer.textContent = match?.[language] ?? copy.fallback;
-    result.replaceChildren(prompt, answer);
+    answer.className = "qa-passage";
+    result.append(answer);
 
     if (match) {
       const link = document.createElement("a");
@@ -302,6 +326,94 @@
       link.textContent = match.email ? copy.email : copy.more;
       result.append(link);
     }
+  }
+
+  function showMatches(question, matches) {
+    if (!matches.length) {
+      showPrompt(question, copy.empty);
+      return;
+    }
+
+    showPrompt(question, "");
+    result.lastElementChild.remove();
+    for (const match of matches) {
+      const citation = new URL(match.url, siteRoot);
+      if (!/^https?:$/.test(citation.protocol)) continue;
+      const passage = document.createElement("div");
+      passage.className = "qa-passage";
+      const excerpt = document.createElement("p");
+      excerpt.className = "qa-excerpt";
+      excerpt.lang = match.language;
+      excerpt.textContent = match.text;
+      const link = document.createElement("a");
+      link.href = citation.href;
+      const title = english ? match.englishTitle ?? match.title : match.title;
+      link.textContent = match.heading ? title + " · " + match.heading : title;
+      passage.append(excerpt, link);
+      result.append(passage);
+    }
+  }
+
+  function disableSearch() {
+    searchUnavailable = true;
+    searchWorker?.terminate();
+    searchWorker = undefined;
+    if (activeSearch) {
+      clearTimeout(activeSearch.timeout);
+      showFaq(activeSearch.question);
+      activeSearch = undefined;
+    }
+  }
+
+  function prepareSearch() {
+    if (searchUnavailable || location.protocol === "file:" || typeof Worker !== "function") return false;
+    if (searchWorker) return true;
+
+    try {
+      searchWorker = new Worker(searchUrl, { type: "module" });
+      searchWorker.addEventListener("error", disableSearch, { once: true });
+      searchWorker.addEventListener("message", ({ data }) => {
+        if (data.type === "ready") {
+          searchReady = true;
+          if (activeSearch) showPrompt(activeSearch.question, copy.searching);
+          return;
+        }
+        if (data.type === "unavailable" || data.type === "error") {
+          disableSearch();
+          return;
+        }
+        if (data.type !== "results" || activeSearch?.id !== data.id) return;
+
+        const { question, context, timeout } = activeSearch;
+        clearTimeout(timeout);
+        activeSearch = undefined;
+        if (data.results.length && !context) {
+          const source = data.results[0];
+          previousQuestion = english ? source.englishTitle ?? source.title : source.title;
+        }
+        showMatches(question, data.results);
+      });
+      searchWorker.postMessage({ type: "warm" });
+      return true;
+    } catch {
+      disableSearch();
+      return false;
+    }
+  }
+
+  function showAnswer(question) {
+    if (!prepareSearch()) {
+      showFaq(question);
+      return;
+    }
+    if (activeSearch) clearTimeout(activeSearch.timeout);
+    const questionHasTopic = answers.some(entry => entry.priority >= 7 && entry.match.test(question));
+    const asksForDetail = detailPatterns.some(([, pattern]) => pattern.test(question));
+    const context = !questionHasTopic && (followUp.test(question) || asksForDetail) ? previousQuestion : "";
+    const id = ++requestId;
+    activeSearch = { id, question, context, timeout: setTimeout(disableSearch, 90000) };
+    showPrompt(question, searchReady ? copy.searching : copy.loading);
+    searchWorker.postMessage({ type: "query", id, question, context });
   }
 
   for (const question of copy.prompts) {
@@ -327,6 +439,7 @@
   opener.addEventListener("click", () => {
     menu.open = false;
     dialog.showModal();
+    prepareSearch();
   });
   dialog.addEventListener("close", () => menu.querySelector("summary").focus());
 })();

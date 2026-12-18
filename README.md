@@ -11,6 +11,7 @@
 | `assets/css/site.css` | 共用樣式 |
 | `assets/js/site-menu.js` | 浮動選單的拖移、位置保存與關閉操作 |
 | `assets/js/site-motion.js` | 簡歷、作品集和筆記的捲動進場動畫 |
+| `assets/data/site-qa-index.json` | 網站問答的來源段落與語意索引 |
 | `assets/js/home-animation.js` | 首頁的 3D 晶片動畫 |
 | `assets/js/vendor/three-r187.js` | 已打包的 Three.js r187 與同資料夾的 MIT 授權檔 |
 | `assets/images/` | 網站共用圖片 |
@@ -31,6 +32,17 @@ python -m http.server 8000
 3. 在各頁的浮動選單加入對應語言的連結，例如從英文首頁連到 `./projects/index.en.html`。將 `aria-current="page"` 留給目前頁面的連結，並在兩個版本的語言選項和 `rel="alternate"` 各自連回同一頁的另一種語言。
 
 新增筆記時，在 `notes/index.html` 的筆記列表加入一筆。站內文章可各自放在 `notes/` 底下的獨立資料夾，例如 `notes/freertos/index.html`。
+
+## 更新問答索引
+
+修改簡歷、作品集或外連筆記後，可從倉庫根目錄重新產生索引。腳本讀取中英文站內頁面，以及筆記頁所連結的公開 GitHub Markdown 和 HackMD 文章。
+
+```sh
+npm --prefix scripts ci
+npm --prefix scripts run build:qa
+```
+
+瀏覽器在開啟問答時載入 [Transformers.js](https://huggingface.co/docs/transformers.js) 與 [中英文 MiniLM 句向量模型](https://huggingface.co/CheezOne/paraphrase-multilingual-MiniLM-L12-v2-zh-ja-ko-en)，在裝置上比對問題並顯示原文與來源連結。
 
 ## GitHub Pages
 

@@ -351,6 +351,19 @@ h3 {
   font-weight: 700;
 }
 
+.qa-passage {
+  margin-top: 0.65rem;
+}
+
+.qa-passage + .qa-passage {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+}
+
+.qa-excerpt {
+  white-space: pre-line;
+}
+
 .qa-result a {
   display: inline-block;
   margin-top: 0.4rem;
