@@ -213,7 +213,7 @@ h3 {
   inset-block-end: auto;
 }
 
-.floating-panel a {
+.floating-panel :is(a, .qa-launch) {
   display: flex;
   min-height: 2.75rem;
   align-items: center;
@@ -225,13 +225,13 @@ h3 {
   text-decoration: none;
 }
 
-.floating-panel a:hover,
+.floating-panel :is(a, .qa-launch):hover,
 .floating-panel a[aria-current="page"] {
   background: var(--tint);
   color: var(--accent);
 }
 
-.floating-panel a:focus-visible {
+.floating-panel :is(a, .qa-launch):focus-visible {
   outline-offset: -2px;
 }
 
@@ -239,6 +239,123 @@ h3 {
   margin-top: 0.3rem;
   padding-top: 0.3rem;
   border-top: 1px solid var(--rule);
+}
+
+.qa-launch {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.site-qa {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  box-shadow: 0 1rem 3rem rgb(24 46 39 / 22%);
+  color: var(--ink);
+}
+
+.site-qa::backdrop {
+  background: rgb(24 46 39 / 43%);
+}
+
+.qa-header,
+.qa-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.qa-header {
+  justify-content: space-between;
+}
+
+.site-qa :is(button, input) {
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  font: inherit;
+}
+
+.site-qa button {
+  padding: 0.35rem 0.7rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.site-qa button:hover {
+  background: var(--tint);
+}
+
+.qa-help {
+  margin-block: 0.45rem 0.8rem;
+  color: var(--muted);
+}
+
+.qa-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.qa-suggestions button {
+  border-radius: 1.4rem;
+  font-size: 0.875rem;
+}
+
+.qa-form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 650;
+}
+
+.qa-controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+}
+
+.qa-controls button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.qa-controls button:hover {
+  background: var(--accent-hover);
+}
+
+.qa-result:not(:empty) {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+  border-radius: 0.55rem;
+  background: var(--tint);
+}
+
+.qa-question {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.qa-result a {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--accent);
+  font-weight: 650;
 }
 
 .home-hero {
@@ -310,6 +427,15 @@ html[lang="en"] .intro h1 {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.notes-section + .notes-section {
+  margin-top: 2rem;
+}
+
+.notes-section h2 {
+  margin-bottom: 0.7rem;
+  font-size: 1.4rem;
 }
 
 .note-list {
